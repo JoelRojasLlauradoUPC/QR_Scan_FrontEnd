@@ -1,58 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Permiso de red -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
-
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
-        android:label="FishAndChill"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="QR Event Access"
         android:supportsRtl="true"
         android:theme="@style/Theme.Android_Proyecto">
-        <activity android:name=".Activities.GroupsActivity" android:exported="false"  />
-        <activity android:name=".Activities.GroupMembersActivity"/>
 
         <activity
-            android:name=".Activities.SplashActivity"
+            android:name=".qr.QRMainActivity"
             android:exported="true"
-            android:theme="@style/Theme.App.Splash">
-
+            android:theme="@style/Theme.Android_Proyecto">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-        </activity>
-
-        <activity android:name=".Activities.ShopActivity" />
-        <activity android:name=".Activities.LogInActivity" android:exported="false" />
-        <activity android:name=".Activities.RegisterActivity" android:exported="false" />
-        <activity android:name=".Activities.MenuActivity" />
-        <activity android:name=".Activities.FaqActivity" android:exported="false" />
-        <activity android:name=".Activities.AskQuestionActivity" />
-        <activity android:name=".Activities.VideoActivity" android:exported="false"
-            android:hardwareAccelerated="true" />
-        <activity android:name=".Activities.EventUsersActivity" />
-        <activity android:name=".Activities.ChooseEventSplitActivity" />
-        <activity android:name=".Activities.GroupsActivity" android:exported="false"  />
-        <activity android:name=".Activities.LeaderboardActivity" />
-        <activity android:name=".Activities.AchievementsActivity" />
-        <activity android:name=".Activities.GroupMembersActivity"/>
-
-
-
-
     </application>
 
-    <queries>
-        <package android:name="com.DSA1.DSA_Proyecto" />
-    </queries>
 </manifest>

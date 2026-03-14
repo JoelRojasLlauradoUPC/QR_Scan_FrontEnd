@@ -1,0 +1,2 @@
+Coloca aquí tu archivo MP3 llamado 'query.mp3'.
+La aplicación lo cargará desde esta ruta para las verificaciones.
