@@ -1,4 +1,4 @@
-package com.example.android_proyecto.qr.ui.components
+package com.jrlsoftware.de3tac.qr.ui.components
 
 import android.webkit.WebView
 import android.webkit.WebViewClient

@@ -9,12 +9,14 @@
     <application
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
-        android:label="QR Event Access"
+        android:label="DE3TAC - Entrades"
+        android:icon="@drawable/logo_transparent"
+        android:roundIcon="@drawable/logo_transparent"
         android:supportsRtl="true"
         android:theme="@style/Theme.Android_Proyecto">
 
         <activity
-            android:name=".qr.QRMainActivity"
+            android:name="com.jrlsoftware.de3tac.qr.QRMainActivity"
             android:exported="true"
             android:theme="@style/Theme.Android_Proyecto">
             <intent-filter>

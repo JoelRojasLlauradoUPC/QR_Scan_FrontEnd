@@ -1,4 +1,4 @@
-package com.example.android_proyecto.qr.viewmodel
+package com.jrlsoftware.de3tac.qr.viewmodel
 
 import android.app.Application
 import android.content.Context
@@ -7,8 +7,8 @@ import android.media.MediaPlayer
 import android.media.ToneGenerator
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.android_proyecto.qr.api.RetrofitClient
-import com.example.android_proyecto.qr.model.TicketResponse
+import com.jrlsoftware.de3tac.qr.api.RetrofitClient
+import com.jrlsoftware.de3tac.qr.model.TicketResponse
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch

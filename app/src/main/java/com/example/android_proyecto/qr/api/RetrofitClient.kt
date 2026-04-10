@@ -1,15 +1,21 @@
-package com.example.android_proyecto.qr.api
+package com.jrlsoftware.de3tac.qr.api
 
+import com.jrlsoftware.de3tac.BuildConfig
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    private var baseUrl: String = "http://localhost/" // URL por defecto (se cambiará)
+    private var baseUrl: String = "http://localhost/"
     
+    // Solo mostramos logs detallados en modo DEBUG (desarrollo)
     private val logging = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
+        level = if (BuildConfig.DEBUG) {
+            HttpLoggingInterceptor.Level.BODY
+        } else {
+            HttpLoggingInterceptor.Level.NONE
+        }
     }
 
     private val client = OkHttpClient.Builder()
@@ -19,7 +25,6 @@ object RetrofitClient {
     private var _eventApi: EventApi? = null
 
     fun updateBaseUrl(newUrl: String) {
-        // Asegurar que la URL termine en /
         val formattedUrl = if (newUrl.endsWith("/")) newUrl else "$newUrl/"
         baseUrl = formattedUrl
         

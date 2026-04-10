@@ -1,4 +1,4 @@
-package com.example.android_proyecto.qr.ui.theme
+package com.jrlsoftware.de3tac.qr.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

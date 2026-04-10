@@ -1,0 +1,2 @@
+Col·loca aquí les teves fotos per a la interfície.
+Ruta correcta: assets/resources/

@@ -1,5 +1,7 @@
-package com.example.android_proyecto.qr.ui
+package com.jrlsoftware.de3tac.qr.ui
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,18 +13,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.android_proyecto.qr.ui.components.DashboardScreen
-import com.example.android_proyecto.qr.ui.components.QrScannerCamera
-import com.example.android_proyecto.qr.ui.components.TicketResultScreen
-import com.example.android_proyecto.qr.viewmodel.EventViewModel
-import com.example.android_proyecto.qr.viewmodel.UiState
+import com.jrlsoftware.de3tac.qr.ui.components.DashboardScreen
+import com.jrlsoftware.de3tac.qr.ui.components.QrScannerCamera
+import com.jrlsoftware.de3tac.qr.ui.components.TicketResultScreen
+import com.jrlsoftware.de3tac.qr.viewmodel.EventViewModel
+import com.jrlsoftware.de3tac.qr.viewmodel.UiState
 
 @Composable
 fun QRApp(viewModel: EventViewModel = viewModel()) {
@@ -47,16 +52,16 @@ fun QRApp(viewModel: EventViewModel = viewModel()) {
             composable("scan/{mode}") { backStackEntry ->
                 val mode = backStackEntry.arguments?.getString("mode")
                 val isVerifyOnly = mode == "verify"
-                val modeLabel = if (isVerifyOnly) "Validación" else "Acceso"
+                val modeLabel = if (isVerifyOnly) "Validació" else "Accés"
                 
                 ScanScreen(
                     uiState = uiState,
                     modeLabel = modeLabel,
                     onQrScanned = { hash -> viewModel.processQrCode(hash, isVerifyOnly) },
-                    onCloseResult = { viewModel.resetState() }, // Reset estado pero se queda en ScanScreen
+                    onCloseResult = { viewModel.resetState() },
                     onBackToHome = { 
                         viewModel.resetState()
-                        navController.popBackStack() // Única forma de volver al menú
+                        navController.popBackStack()
                     }
                 )
             }
@@ -78,21 +83,23 @@ fun ConfigScreen(initialUrl: String, onUrlSet: (String) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Color.White)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Configuración de API",
+            text = "Configuració de l'API",
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = Color.Black
         )
         Spacer(modifier = Modifier.height(32.dp))
         
         OutlinedTextField(
             value = urlText,
             onValueChange = { urlText = it },
-            label = { Text("Base URL") },
+            label = { Text("URL Base") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
@@ -103,7 +110,7 @@ fun ConfigScreen(initialUrl: String, onUrlSet: (String) -> Unit) {
             onClick = { if (urlText.isNotBlank()) onUrlSet(urlText) },
             modifier = Modifier.fillMaxWidth().height(56.dp)
         ) {
-            Text("Guardar y Continuar")
+            Text("Desar i Continuar")
         }
     }
 }
@@ -115,59 +122,122 @@ fun HomeScreen(
     onViewDashboard: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
-    Box(modifier = Modifier.fillMaxSize()) {
-        IconButton(
-            onClick = onOpenSettings,
+    val context = LocalContext.current
+    val blueColor = Color(0xFF2196F3) // Un blau bonic
+    
+    val logoBitmap = remember {
+        try {
+            context.assets.open("resources/logo_transparent.png").use { inputStream ->
+                BitmapFactory.decodeStream(inputStream).asImageBitmap()
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFF5F5F5))
+    ) {
+        // CAPÇALERA
+        Row(
             modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(16.dp)
+                .fillMaxWidth()
+                .padding(top = 48.dp, start = 20.dp, end = 20.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Default.Settings,
-                contentDescription = "Configurar API",
-                tint = MaterialTheme.colorScheme.primary
+            if (logoBitmap != null) {
+                Image(
+                    bitmap = logoBitmap,
+                    contentDescription = "Logo",
+                    modifier = Modifier.size(50.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+            }
+            
+            Text(
+                text = "DE3TAC - Entrades",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color.Black
             )
+            
+            Spacer(modifier = Modifier.weight(1f))
+            
+            IconButton(onClick = onOpenSettings) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = "Configurar l'API",
+                    tint = Color.Gray
+                )
+            }
         }
 
+        // CONTINGUT CENTRAL
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Button(
                 onClick = onEnterEvent,
                 modifier = Modifier
-                    .fillMaxWidth(0.8f)
-                    .height(90.dp),
-                shape = MaterialTheme.shapes.large
+                    .fillMaxWidth(0.85f)
+                    .height(100.dp),
+                shape = RoundedCornerShape(20.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = blueColor)
             ) {
-                Text("Acceder al evento", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    text = "Accedir a l'esdeveniment", 
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.White
+                )
             }
             
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(32.dp))
             
             Button(
                 onClick = onVerifyData,
                 modifier = Modifier
-                    .fillMaxWidth(0.8f)
-                    .height(90.dp),
-                shape = MaterialTheme.shapes.large
+                    .fillMaxWidth(0.85f)
+                    .height(100.dp),
+                shape = RoundedCornerShape(20.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = blueColor)
             ) {
-                Text("Verificar datos", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    text = "Verificar dades", 
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.White
+                )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
             OutlinedButton(
                 onClick = onViewDashboard,
                 modifier = Modifier
-                    .fillMaxWidth(0.8f)
-                    .height(70.dp),
-                shape = MaterialTheme.shapes.large
+                    .fillMaxWidth(0.85f)
+                    .height(80.dp),
+                shape = RoundedCornerShape(20.dp)
             ) {
-                Text("View Dashboard", style = MaterialTheme.typography.titleLarge)
+                Text("Veure Dashboard", style = MaterialTheme.typography.titleLarge, color = Color.Black)
             }
         }
+        
+        // COPYRIGHT PEU DE PÀGINA (Més pujat per evitar la barra del sistema)
+        Text(
+            text = "JRL Software - 2026",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 48.dp),
+            textAlign = TextAlign.Center,
+            color = Color.Gray,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium
+        )
     }
 }
 
@@ -180,7 +250,6 @@ fun ScanScreen(
     onBackToHome: () -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
-        // Cámara o Resultados
         when (uiState) {
             UiState.Idle -> {
                 QrScannerCamera(onQrCodeScanned = onQrScanned)
@@ -199,21 +268,20 @@ fun ScanScreen(
             }
             is UiState.Error -> {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(16.dp),
+                    modifier = Modifier.fillMaxSize().padding(16.dp).background(Color.White),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text("Error: ${uiState.message}", color = MaterialTheme.colorScheme.error)
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(onClick = onCloseResult) {
-                        Text("Volver a intentar")
+                        Text("Tornar a intentar")
                     }
                 }
             }
             else -> {}
         }
 
-        // CABECERA SUPERIOR (Solo visible cuando se está escaneando o cargando)
         if (uiState is UiState.Idle || uiState is UiState.Loading) {
             Row(
                 modifier = Modifier
@@ -222,7 +290,6 @@ fun ScanScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Botón Inicio
                 IconButton(
                     onClick = onBackToHome,
                     modifier = Modifier
@@ -230,18 +297,17 @@ fun ScanScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.ArrowBack,
-                        contentDescription = "Ir a inicio",
+                        contentDescription = "Anar a l'inici",
                         tint = Color.White
                     )
                 }
 
-                // Label de Modo
                 Surface(
                     color = Color.Black.copy(alpha = 0.5f),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
-                        text = "Modo: $modeLabel",
+                        text = "Mode: $modeLabel",
                         color = Color.White,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         fontWeight = FontWeight.Bold,

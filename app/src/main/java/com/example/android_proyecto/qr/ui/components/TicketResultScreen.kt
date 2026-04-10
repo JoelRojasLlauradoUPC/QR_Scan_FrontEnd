@@ -1,4 +1,4 @@
-package com.example.android_proyecto.qr.ui.components
+package com.jrlsoftware.de3tac.qr.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,9 +15,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.android_proyecto.qr.model.TicketResponse
-import com.example.android_proyecto.qr.model.TicketType
-import com.example.android_proyecto.qr.ui.theme.*
+import com.jrlsoftware.de3tac.qr.model.TicketResponse
+import com.jrlsoftware.de3tac.qr.model.TicketType
+import com.jrlsoftware.de3tac.qr.ui.theme.*
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -30,13 +30,13 @@ fun TicketResultScreen(
 ) {
     val type = TicketType.fromId(ticket.tipo)
     
-    // Texto amigable para el tipo de entrada
+    // Text amigable per al tipus d'entrada
     val typeLabel = when(type) {
-        TicketType.ORGANITZACIO -> "Organización"
-        TicketType.PROFESSOR -> "Profesor"
-        TicketType.AUTORITAT -> "Autoridad"
-        TicketType.ESTUDIANT -> "Estudiante"
-        TicketType.CONVIDAT -> "Invitado"
+        TicketType.ORGANITZACIO -> "Organització"
+        TicketType.PROFESSOR -> "Professor"
+        TicketType.AUTORITAT -> "Autoritat"
+        TicketType.ESTUDIANT -> "Estudiant"
+        TicketType.CONVIDAT -> "Convidat"
     }
     
     val currentTime = remember { 
@@ -85,18 +85,18 @@ fun TicketResultScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = Color.Black),
                     modifier = Modifier.padding(bottom = 32.dp)
                 ) {
-                    Text("Cerrar", color = Color.White)
+                    Text("Tancar", color = Color.White)
                 }
 
                 Text(
-                    text = "¡ATENCIÓN!",
+                    text = "ATENCIÓ!",
                     color = Color.White,
                     fontSize = 50.sp,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "ENTRADA YA USADA",
+                    text = "ENTRADA JA UTILITZADA",
                     color = Color.White,
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold,
@@ -105,14 +105,14 @@ fun TicketResultScreen(
                 Spacer(modifier = Modifier.height(30.dp))
             } else if (isVerifyMode) {
                 Text(
-                    text = "VERIFICACIÓN",
+                    text = "VERIFICACIÓ",
                     color = Color.Gray,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "(Resultado a título informativo)",
+                    text = "(Resultat a títol informatiu)",
                     color = Color.Gray.copy(alpha = 0.7f),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Normal,
@@ -136,9 +136,8 @@ fun TicketResultScreen(
                 textAlign = TextAlign.Center
             )
             
-            // TIPO DE ENTRADA
             Text(
-                text = "Tipo: $typeLabel",
+                text = "Tipus: $typeLabel",
                 color = textColor.copy(alpha = 0.9f),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Medium
@@ -152,9 +151,8 @@ fun TicketResultScreen(
                 fontSize = 32.sp
             )
 
-            // HORA DE ACCESO CON PREFIJO (Ahora visible en todos los modos)
             Text(
-                text = "Hora en que se ha accedido: $currentTime",
+                text = "Hora en què s'ha accedit: $currentTime",
                 color = textColor.copy(alpha = 0.8f),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Light,
@@ -166,7 +164,7 @@ fun TicketResultScreen(
                 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Usada: ",
+                        text = "Utilitzada: ",
                         color = Color.Black,
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold
@@ -215,7 +213,7 @@ fun TicketResultScreen(
                         containerColor = if (isVerifyMode) Color.DarkGray else MaterialTheme.colorScheme.primary
                     )
                 ) {
-                    Text("Cerrar", color = Color.White)
+                    Text("Tancar", color = Color.White)
                 }
             }
         }

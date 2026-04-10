@@ -1,4 +1,4 @@
-package com.example.android_proyecto.qr.model
+package com.jrlsoftware.de3tac.qr.model
 
 import com.google.gson.annotations.SerializedName
 

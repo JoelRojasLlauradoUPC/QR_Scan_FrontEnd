@@ -1,4 +1,4 @@
-package com.example.android_proyecto;
+package com.jrlsoftware.de3tac;
 
 import org.junit.Test;
 

@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "com.example.android_proyecto"
+    namespace = "com.jrlsoftware.de3tac"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.android_proyecto"
+        applicationId = "com.jrlsoftware.de3tac"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -23,7 +23,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -39,6 +39,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     packaging {
         resources {

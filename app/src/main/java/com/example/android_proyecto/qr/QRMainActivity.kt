@@ -1,4 +1,4 @@
-package com.example.android_proyecto.qr
+package com.jrlsoftware.de3tac.qr
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -12,8 +12,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
-import com.example.android_proyecto.qr.ui.QRApp
-import com.example.android_proyecto.qr.ui.theme.AndroidProyectoTheme
+import com.jrlsoftware.de3tac.qr.ui.QRApp
+import com.jrlsoftware.de3tac.qr.ui.theme.AndroidProyectoTheme
 
 class QRMainActivity : ComponentActivity() {
 
